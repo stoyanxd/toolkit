@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KIT — Offer Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>/* KIT — Polar Night Design System */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #0d1117;
+  --surface:    #161b22;
+  --surface2:   #1c2128;
+  --border:     #21262d;
+  --border2:    #30363d;
+  --accent:     #4A7FB5;
+  --accent-dim: rgba(74,127,181,0.1);
+  --accent-mid: rgba(74,127,181,0.3);
+  --text:       #E6EDF3;
+  --muted:      #7d8590;
+  --muted2:     #484f58;
+  --radius:     8px;
+  --danger:     #f85149;
+  --success:    #3fb950;
+  --warning:    #d29922;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 16px 60px;
+}
+
+/* Nav */
+nav {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+
+.logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-link {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.nav-link:hover { color: var(--text); background: var(--surface); }
+.nav-link.active { color: var(--text); background: var(--surface2); }
+
+/* Card */
+.card {
+  width: 100%;
+  max-width: 700px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.card-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* Fields */
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field.full { grid-column: 1 / -1; }
+
+label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+input, select, textarea {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+input::placeholder, textarea::placeholder { color: var(--muted2); }
+select option { background: var(--surface2); }
+textarea { resize: vertical; }
+
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 11px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary:hover { opacity: 0.88; }
+.btn-primary:active { transform: scale(0.99); }
+.btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  width: auto;
+}
+
+.btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+.btn-accent {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-mid);
+  color: var(--accent);
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  width: auto;
+}
+
+.btn-accent:hover { background: var(--accent-mid); }
+
+/* Spinner */
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Result */
+.result-card {
+  width: 100%;
+  max-width: 700px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: none;
+}
+.result-card.visible { display: block; }
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.result-actions { display: flex; gap: 8px; }
+
+.output-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Error */
+.error-box {
+  background: rgba(248,81,73,0.08);
+  border: 1px solid rgba(248,81,73,0.2);
+  color: var(--danger);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  margin-top: 12px;
+  display: none;
+}
+.error-box.visible { display: block; }
+
+/* Divider */
+.divider { height: 1px; background: var(--border); margin: 22px 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab {
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tab:hover { color: var(--text); border-color: var(--border2); background: var(--surface2); }
+.tab.active { background: var(--accent-dim); border-color: var(--accent-mid); color: var(--accent); font-weight: 600; }
+
+/* Tone pills */
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pill:hover { color: var(--text); }
+.pill.active { background: var(--accent-dim); border-color: var(--accent-mid); color: var(--accent); }
+
+@media (max-width: 480px) {
+  .fields { grid-template-columns: 1fr; }
+  .card, .result-card { padding: 18px; }
+  nav { flex-direction: column; gap: 12px; align-items: flex-start; }
+}
+
+  /* Mobile-first responsive pass */
+  @media (max-width: 600px) {
+    body { padding: 16px 12px 48px; }
+    nav { flex-wrap: wrap; gap: 8px; }
+    .nav-links { flex-wrap: wrap; gap: 2px; }
+    .nav-link { font-size: 0.72rem; padding: 4px 8px; }
+    .card { padding: 16px; border-radius: 10px; }
+    .result-card { padding: 16px; border-radius: 10px; }
+    .fields { grid-template-columns: 1fr; gap: 10px; }
+    .btn-primary { padding: 12px; font-size: 0.9rem; }
+    .card-title { font-size: 1rem; }
+    .tabs { gap: 4px; }
+    .tab { font-size: 0.72rem; padding: 4px 9px; }
+    .pills { gap: 5px; }
+    .pill { font-size: 0.72rem; padding: 3px 10px; }
+    .result-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .result-actions { width: 100%; justify-content: flex-end; }
+  }
+
+  
+  .btn-row { display: flex; gap: 10px; margin-top: 8px; }
+  .line-row { display: grid; grid-template-columns: 3fr 1fr 1fr 1fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .line-row input { padding: 8px 10px; font-size: 0.84rem; }
+  .remove-btn { background: transparent; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); padding: 7px 10px; cursor: pointer; font-size: 0.8rem; transition: all 0.15s; width: auto; }
+  .remove-btn:hover { border-color: var(--danger); color: var(--danger); }
+  .add-line-btn { background: transparent; border: 1px dashed var(--border2); border-radius: var(--radius); color: var(--muted); font-size: 0.82rem; padding: 9px; width: 100%; cursor: pointer; margin-bottom: 16px; transition: all 0.15s; }
+  .add-line-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .totals-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+  .totals-box { background: var(--bg); border: 1px solid var(--border2); border-radius: var(--radius); padding: 14px 18px; min-width: 220px; }
+  .total-line { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 6px; }
+  .total-line.grand { font-size: 0.95rem; font-weight: 600; color: var(--text); border-top: 1px solid var(--border2); padding-top: 8px; margin-top: 4px; }
+  .total-line .lbl { color: var(--muted); }
+  .total-line .val { font-family: 'IBM Plex Mono', monospace; }
+
+  /* PDF preview styles */
+  #pdfPreview {
+    display: none;
+    background: #ffffff;
+    color: #1c2128;
+    border-radius: 10px;
+    padding: 40px 48px;
+    font-family: 'Inter', sans-serif;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  #pdfPreview.visible { display: block; }
+  .pdf-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 36px; padding-bottom: 20px; border-bottom: 2px solid #0d1117; }
+  .pdf-company { font-size: 1.3rem; font-weight: 600; color: #0d1117; }
+  .pdf-meta { text-align: right; font-size: 0.82rem; color: #656d76; line-height: 1.7; }
+  .pdf-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+  .pdf-party-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #656d76; margin-bottom: 6px; }
+  .pdf-party-name { font-size: 0.95rem; font-weight: 600; color: #1c2128; }
+  .pdf-party-detail { font-size: 0.82rem; color: #656d76; line-height: 1.6; }
+  .pdf-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.84rem; }
+  .pdf-table th { text-align: left; padding: 8px 10px; border-bottom: 1px solid #d0d7de; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #656d76; }
+  .pdf-table td { padding: 10px; border-bottom: 1px solid #f0f2f5; color: #1c2128; }
+  .pdf-table tr:last-child td { border-bottom: none; }
+  .pdf-totals { display: flex; justify-content: flex-end; margin-bottom: 28px; }
+  .pdf-totals-box { min-width: 200px; }
+  .pdf-total-row { display: flex; justify-content: space-between; font-size: 0.84rem; padding: 4px 0; color: #656d76; }
+  .pdf-total-row.grand { font-size: 1rem; font-weight: 600; color: #1c2128; border-top: 1px solid #d0d7de; padding-top: 10px; margin-top: 4px; }
+  .pdf-notes { background: #f4f6f8; border-radius: 6px; padding: 14px 16px; font-size: 0.82rem; color: #656d76; line-height: 1.6; margin-bottom: 28px; }
+  .pdf-footer { text-align: center; font-size: 0.75rem; color: #9198a1; border-top: 1px solid #d0d7de; padding-top: 16px; }
+  
+  @media (max-width: 600px) {
+    body { padding: 16px 12px 48px; }
+    nav { flex-wrap: wrap; gap: 8px; }
+    .nav-links { flex-wrap: wrap; gap: 2px; }
+    .nav-link { font-size: 0.72rem; padding: 4px 8px; }
+    .card { padding: 16px; border-radius: 10px; }
+    .fields { grid-template-columns: 1fr; gap: 10px; }
+    .btn-primary { padding: 12px; font-size: 0.9rem; }
+    .btn-row { flex-direction: column; }
+  }
+
+  
+  /* Sidebar nav */
+  nav {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+  }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+
+  /* Hamburger button */
+  .menu-btn {
+    background: transparent;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    color: var(--muted);
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    transition: all 0.15s;
+  }
+  .menu-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Overlay */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 98;
+  }
+  .sidebar-overlay.open { display: block; }
+
+  /* Sidebar panel */
+  .sidebar {
+    position: fixed;
+    top: 0; right: -280px;
+    width: 260px;
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border2);
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.25s ease;
+    overflow-y: auto;
+  }
+  .sidebar.open { right: 0; }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .sidebar-logo span { color: var(--accent); }
+  .close-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+  .close-btn:hover { color: var(--text); }
+
+  .sidebar-links {
+    padding: 12px 0;
+    flex: 1;
+  }
+  .sidebar-link {
+    display: block;
+    padding: 10px 20px;
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+  .sidebar-link:hover {
+    color: var(--text);
+    background: var(--surface2);
+  }
+  .sidebar-link.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: var(--accent-dim);
+    font-weight: 500;
+  }
+  .sidebar-section {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 14px 20px 6px;
+  }
+  .sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--muted2);
+  }
+
+  
+  /* Toast notifications */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast.success { border-color: rgba(63,185,80,0.4); color: #3fb950; }
+  .toast.error   { border-color: rgba(248,81,73,0.4);  color: #f85149; }
+
+  
+  @media print {
+    nav, .card, .history-section, #kitToast,
+    .sidebar, .sidebar-overlay { display: none !important; }
+    #pdfPreview { display: block !important; box-shadow: none; border: none; padding: 0; }
+    body { background: #fff; padding: 0; }
+  }
+
+  
+  /* Inventory picker modal */
+  .picker-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .picker-overlay.visible { display: flex; }
+  .picker-modal {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .picker-header-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .picker-close {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    line-height: 1;
+    transition: color 0.15s;
+    width: auto;
+  }
+  .picker-close:hover { color: var(--text); }
+  .picker-body {
+    overflow-y: auto;
+    flex: 1;
+    padding: 12px;
+  }
+  .picker-section-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted2);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 8px 4px 6px;
+  }
+  .picker-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .picker-item:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .picker-item-info { flex: 1; }
+  .picker-item-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .picker-item-meta {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .picker-item-price {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.84rem;
+    color: var(--accent);
+    margin-left: 12px;
+    white-space: nowrap;
+  }
+  .picker-empty {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+  .picker-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .picker-manual-row {
+    display: flex;
+    gap: 8px;
+  }
+  .picker-manual-row input {
+    flex: 1;
+    font-size: 0.84rem;
+    padding: 8px 10px;
+  }
+
+  </style>
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a class="sidebar-logo" href="index.html"><span>KIT</span></a>
+    <button class="close-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <div class="sidebar-links">
+    <a class="sidebar-link" href="index.html">Home</a>
+    <div class="sidebar-section">Calculators</div>
+    <a class="sidebar-link" href="margin-calc.html">Margin Calculator</a>
+    <a class="sidebar-link" href="bulk-calc.html">Bulk Calculator</a>
+    <a class="sidebar-link" href="deal-scorer.html">Deal Scorer</a>
+    <a class="sidebar-link" href="currency.html">Currency Converter</a>
+    <div class="sidebar-section">AI Tools</div>
+    <a class="sidebar-link" href="email-gen-general.html">Email Generator</a>
+    <a class="sidebar-link" href="email-gen-gemini.html">Supplier Email</a>
+    <a class="sidebar-link" href="email-gen-groq.html">Supplier Email (Groq)</a>
+    <a class="sidebar-link" href="product-desc.html">Product Description</a>
+    <div class="sidebar-section">Trackers & Documents</div>
+    <a class="sidebar-link" href="inventory.html">Inventory Tracker</a>
+    <a class="sidebar-link active" href="offer-builder.html">Offer Builder</a>
+    <div class="sidebar-section">Info</div>
+    <a class="sidebar-link" href="about.html">About / Architecture</a>
+  </div>
+  <div class="sidebar-footer">KIT — electronics reseller toolkit</div>
+</div>
+<nav>
+  <a class="logo" href="index.html"><span>KIT</span></a>
+  <div class="nav-right">
+    <button id="themeToggle" onclick="toggleTheme()" style="background:transparent;border:1px solid var(--border2);border-radius:6px;color:var(--muted);padding:5px 10px;cursor:pointer;font-size:0.82rem;line-height:1;transition:all 0.15s" title="Toggle theme"><span id="themeIcon">☀</span></button>
+    <button class="menu-btn" onclick="openSidebar()" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<div class="card">
+  <div class="card-title">Offer Builder</div>
+  <div class="card-sub">Build a professional B2B purchase offer and export it as PDF.</div>
+
+  <div class="divider" style="margin-bottom:20px;margin-top:4px"></div>
+
+  <div style="font-size:0.78rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px">Your company</div>
+  <div class="fields" style="margin-bottom:20px">
+    <div class="field">
+      <label>Company Name</label>
+      <input type="text" id="fromCompany" placeholder="e.g. SWIPEBG JSC"/>
+    </div>
+    <div class="field">
+      <label>Contact Person</label>
+      <input type="text" id="fromContact" placeholder="e.g. Stoyan Georgiev"/>
+    </div>
+    <div class="field full">
+      <label>Address / Details</label>
+      <input type="text" id="fromDetails" placeholder="e.g. Sofia, Bulgaria · stoyan@swipebg.com"/>
+    </div>
+  </div>
+
+  <div style="font-size:0.78rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px">Supplier / Recipient</div>
+  <div class="fields" style="margin-bottom:20px">
+    <div class="field">
+      <label>Company Name</label>
+      <input type="text" id="toCompany" placeholder="e.g. Createl GmbH"/>
+    </div>
+    <div class="field">
+      <label>Contact Person</label>
+      <input type="text" id="toContact" placeholder="e.g. Maria Schmidt"/>
+    </div>
+    <div class="field full">
+      <label>Address / Details</label>
+      <input type="text" id="toDetails" placeholder="e.g. Berlin, Germany · m.schmidt@createl.de"/>
+    </div>
+  </div>
+
+  <div style="font-size:0.78rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px">Offer details</div>
+  <div class="fields" style="margin-bottom:20px">
+    <div class="field">
+      <label>Offer Number</label>
+      <input type="text" id="offerNum" placeholder="e.g. KIT-2024-001"/>
+    </div>
+    <div class="field">
+      <label>Date</label>
+      <input type="date" id="offerDate"/>
+    </div>
+    <div class="field">
+      <label>Currency</label>
+      <select id="currency">
+        <option value="EUR">EUR — Euro</option>
+        <option value="BGN">BGN — Bulgarian Lev</option>
+        <option value="USD">USD — US Dollar</option>
+        <option value="GBP">GBP — British Pound</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>VAT %</label>
+      <input type="number" id="vatPct" placeholder="0" value="0" min="0" max="100"/>
+    </div>
+  </div>
+
+  <div style="font-size:0.78rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px">Line items</div>
+  <div style="font-size:0.72rem;color:var(--muted);display:grid;grid-template-columns:3fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:6px;padding:0 2px">
+    <span>Product / Description</span><span>Qty</span><span>Unit Price</span><span>Total</span><span></span>
+  </div>
+  <div id="lineItems"></div>
+  <button class="add-line-btn" onclick="openAddModal()">+ Add item</button>
+<!-- Inventory Picker Modal -->
+<div class="picker-overlay" id="pickerOverlay">
+  <div class="picker-modal">
+    <div class="picker-header">
+      <span class="picker-header-title">Add item to offer</span>
+      <button class="picker-close" onclick="closeAddModal()">✕</button>
+    </div>
+    <div class="picker-body" id="pickerBody"></div>
+    <div class="picker-footer">
+      <div class="picker-section-label" style="padding-top:0;margin-bottom:8px">Or add manually</div>
+      <div class="picker-manual-row">
+        <input type="text"   id="manualName"  placeholder="Product name"/>
+        <input type="number" id="manualQty"   placeholder="Qty" min="1" style="max-width:70px"/>
+        <input type="number" id="manualPrice" placeholder="Price" step="0.01" style="max-width:100px"/>
+        <button class="btn-primary" style="width:auto;padding:8px 14px;font-size:0.84rem;flex-shrink:0" onclick="addManual()">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="totals-row">
+    <div class="totals-box">
+      <div class="total-line"><span class="lbl">Subtotal</span><span class="val" id="subtotalVal">0.00</span></div>
+      <div class="total-line"><span class="lbl">VAT (<span id="vatLabel">0</span>%)</span><span class="val" id="vatVal">0.00</span></div>
+      <div class="total-line grand"><span class="lbl">Total</span><span class="val" id="grandTotal">0.00</span></div>
+    </div>
+  </div>
+
+  <div class="fields" style="margin-bottom:16px">
+    <div class="field full">
+      <label>Notes / Payment Terms</label>
+      <textarea id="offerNotes" rows="3" placeholder="e.g. Payment within 30 days. Delivery DDP Sofia. Prices valid for 7 days."></textarea>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-primary" style="flex:1" onclick="buildPreview()">Preview Offer</button>
+    <button class="btn-ghost" style="flex:0 0 auto;padding:11px 18px" onclick="printOffer()">Export PDF</button>
+  </div>
+  <div class="error-box" id="errorBox"></div>
+</div>
+
+<!-- PDF Preview -->
+<div id="pdfPreview">
+  <div class="pdf-header">
+    <div>
+      <div class="pdf-company" id="pdfFromCompany">Company Name</div>
+      <div style="font-size:0.82rem;color:#656d76;margin-top:4px" id="pdfFromDetails"></div>
+    </div>
+    <div class="pdf-meta">
+      <div style="font-size:1rem;font-weight:600;color:#0d1117;margin-bottom:4px">PURCHASE OFFER</div>
+      <div id="pdfOfferNum"></div>
+      <div id="pdfOfferDate"></div>
+    </div>
+  </div>
+
+  <div class="pdf-parties">
+    <div>
+      <div class="pdf-party-label">From</div>
+      <div class="pdf-party-name" id="pdfFrom"></div>
+      <div class="pdf-party-detail" id="pdfFromContact"></div>
+    </div>
+    <div>
+      <div class="pdf-party-label">To</div>
+      <div class="pdf-party-name" id="pdfTo"></div>
+      <div class="pdf-party-detail" id="pdfToContact"></div>
+    </div>
+  </div>
+
+  <table class="pdf-table">
+    <thead>
+      <tr>
+        <th style="width:50%">Product / Description</th>
+        <th>Qty</th>
+        <th>Unit Price</th>
+        <th style="text-align:right">Total</th>
+      </tr>
+    </thead>
+    <tbody id="pdfLineItems"></tbody>
+  </table>
+
+  <div class="pdf-totals">
+    <div class="pdf-totals-box">
+      <div class="pdf-total-row"><span>Subtotal</span><span id="pdfSubtotal"></span></div>
+      <div class="pdf-total-row"><span id="pdfVatLabel">VAT (0%)</span><span id="pdfVat"></span></div>
+      <div class="pdf-total-row grand"><span>Total</span><span id="pdfGrandTotal"></span></div>
+    </div>
+  </div>
+
+  <div class="pdf-notes" id="pdfNotes"></div>
+  <div class="pdf-footer">Generated by KIT &nbsp;·&nbsp; kit-app.pages.dev</div>
+</div>
+
+<script>
+  var lines = [];
+  var lineCount = 0;
+
+  function addLine(product, qty, price) {
+    lineCount++;
+    var id = "line_" + lineCount;
+    lines.push(id);
+
+    var row = document.createElement("div");
+    row.className = "line-row";
+    row.id = id;
+
+    var inpProduct = document.createElement("input");
+    inpProduct.type = "text";
+    inpProduct.placeholder = "e.g. iPhone 15 Pro 256GB Grade A";
+    inpProduct.value = product || "";
+    inpProduct.addEventListener("input", recalc);
+
+    var inpQty = document.createElement("input");
+    inpQty.type = "number";
+    inpQty.placeholder = "1";
+    inpQty.min = "1";
+    inpQty.value = qty || 1;
+    inpQty.addEventListener("input", recalc);
+
+    var inpPrice = document.createElement("input");
+    inpPrice.type = "number";
+    inpPrice.placeholder = "0.00";
+    inpPrice.step = "0.01";
+    inpPrice.value = price || "";
+    inpPrice.addEventListener("input", recalc);
+
+    var inpTotal = document.createElement("input");
+    inpTotal.type = "text";
+    inpTotal.id = "total_" + id;
+    inpTotal.placeholder = "—";
+    inpTotal.readOnly = true;
+    inpTotal.style.color = "var(--accent)";
+    inpTotal.style.cursor = "default";
+
+    var delBtn = document.createElement("button");
+    delBtn.className = "remove-btn";
+    delBtn.textContent = "✕";
+    delBtn.type = "button";
+    (function(rowId) {
+      delBtn.addEventListener("click", function() { removeLine(rowId); });
+    })(id);
+
+    row.appendChild(inpProduct);
+    row.appendChild(inpQty);
+    row.appendChild(inpPrice);
+    row.appendChild(inpTotal);
+    row.appendChild(delBtn);
+
+    document.getElementById("lineItems").appendChild(row);
+    recalc();
+  }
+
+  function removeLine(id) {
+    var el = document.getElementById(id);
+    if (el) el.remove();
+    lines = lines.filter(function(l) { return l !== id; });
+    recalc();
+  }
+
+  function getLineData() {
+    var result = [];
+    document.querySelectorAll(".line-row").forEach(function(row) {
+      var inputs = row.querySelectorAll("input");
+      var product = inputs[0].value.trim();
+      var qty     = parseFloat(inputs[1].value) || 0;
+      var price   = parseFloat(inputs[2].value) || 0;
+      var total   = qty * price;
+      inputs[3].value = total > 0 ? total.toFixed(2) : "—";
+      if (product || qty || price) result.push({ product: product, qty: qty, price: price, total: total });
+    });
+    return result;
+  }
+
+  function recalc() {
+    var data    = getLineData();
+    var cur     = document.getElementById("currency").value;
+    var vatPct  = parseFloat(document.getElementById("vatPct").value) || 0;
+    var sub     = data.reduce(function(s, l) { return s + l.total; }, 0);
+    var vat     = sub * (vatPct / 100);
+    var grand   = sub + vat;
+    document.getElementById("subtotalVal").textContent = formatNum(sub, cur);
+    document.getElementById("vatVal").textContent      = formatNum(vat, cur);
+    document.getElementById("grandTotal").textContent  = formatNum(grand, cur);
+    document.getElementById("vatLabel").textContent    = vatPct;
+  }
+
+  function formatNum(n, cur) {
+    var syms = { EUR: "€", BGN: "лв", USD: "$", GBP: "£" };
+    var sym = syms[cur] || cur;
+    return (cur === "BGN" ? n.toFixed(2) + " " + sym : sym + n.toFixed(2));
+  }
+
+  function buildPreview() {
+    var fromCompany = document.getElementById("fromCompany").value.trim();
+    var toCompany   = document.getElementById("toCompany").value.trim();
+    var data        = getLineData();
+
+    document.getElementById("errorBox").classList.remove("visible");
+    if (!fromCompany) { showError("Enter your company name."); return false; }
+    if (!toCompany)   { showError("Enter the supplier / recipient name."); return false; }
+    if (data.length === 0) { showError("Add at least one line item."); return false; }
+
+    var cur    = document.getElementById("currency").value;
+    var vatPct = parseFloat(document.getElementById("vatPct").value) || 0;
+    var sub    = data.reduce(function(s, l) { return s + l.total; }, 0);
+    var vat    = sub * (vatPct / 100);
+    var grand  = sub + vat;
+    var date   = document.getElementById("offerDate").value || new Date().toISOString().split("T")[0];
+    var num    = document.getElementById("offerNum").value || "KIT-" + Date.now().toString().slice(-6);
+
+    document.getElementById("pdfFromCompany").textContent = fromCompany;
+    document.getElementById("pdfFromDetails").textContent = document.getElementById("fromDetails").value;
+    document.getElementById("pdfFrom").textContent        = fromCompany;
+    document.getElementById("pdfFromContact").textContent = document.getElementById("fromContact").value;
+    document.getElementById("pdfTo").textContent          = toCompany;
+    document.getElementById("pdfToContact").textContent   = document.getElementById("toContact").value + (document.getElementById("toDetails").value ? "\n" + document.getElementById("toDetails").value : "");
+    document.getElementById("pdfOfferNum").textContent    = "No. " + num;
+    document.getElementById("pdfOfferDate").textContent   = "Date: " + date;
+
+    var rowsHtml = "";
+    data.forEach(function(l) {
+      rowsHtml += "<tr><td>" + l.product + "</td><td>" + l.qty + "</td><td>" + formatNum(l.price, cur) + "</td><td style='text-align:right'>" + formatNum(l.total, cur) + "</td></tr>";
+    });
+    document.getElementById("pdfLineItems").innerHTML = rowsHtml;
+
+    document.getElementById("pdfSubtotal").textContent   = formatNum(sub, cur);
+    document.getElementById("pdfVatLabel").textContent   = "VAT (" + vatPct + "%)";
+    document.getElementById("pdfVat").textContent        = formatNum(vat, cur);
+    document.getElementById("pdfGrandTotal").textContent = formatNum(grand, cur);
+    document.getElementById("pdfNotes").textContent      = document.getElementById("offerNotes").value || "No additional notes.";
+
+    var preview = document.getElementById("pdfPreview");
+    preview.classList.add("visible");
+    preview.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function printOffer() {
+    var valid = buildPreview();
+    if (valid === false) return;
+    setTimeout(function() { window.print(); }, 400);
+  }
+
+  function showError(msg) {
+    var b = document.getElementById("errorBox");
+    b.textContent = "⚠ " + msg;
+    b.classList.add("visible");
+  }
+
+  document.getElementById("currency").addEventListener("change", recalc);
+  document.getElementById("vatPct").addEventListener("input", recalc);
+
+  // Set today's date
+  document.getElementById("offerDate").value = new Date().toISOString().split("T")[0];
+
+  // Start with one empty line
+  addLine();
+
+  // Inventory picker
+  function openAddModal() {
+    renderPicker();
+    document.getElementById("pickerOverlay").classList.add("visible");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeAddModal() {
+    document.getElementById("pickerOverlay").classList.remove("visible");
+    document.body.style.overflow = "";
+    // Clear manual fields
+    document.getElementById("manualName").value  = "";
+    document.getElementById("manualQty").value   = "";
+    document.getElementById("manualPrice").value = "";
+  }
+
+  function renderPicker() {
+    var body = document.getElementById("pickerBody");
+    var cur  = document.getElementById("currency").value;
+    var syms = { BGN:"лв", EUR:"€", USD:"$", GBP:"£" };
+    var sym  = syms[cur] || cur;
+
+    // Load from inventory localStorage
+    var items = [];
+    try { items = JSON.parse(localStorage.getItem("kit_inventory")) || []; }
+    catch(e) { items = []; }
+
+    if (items.length === 0) {
+      body.innerHTML =
+        "<div class='picker-empty'>" +
+        "No items in your Inventory Tracker yet.<br>" +
+        "<a href='inventory.html' style='color:var(--accent);text-decoration:none;font-weight:500'>Open Inventory</a>" +
+        " to add stock, then come back." +
+        "</div>";
+      return;
+    }
+
+    // Group by status
+    var instock  = items.filter(function(i) { return i.status === "instock" || i.status === "listed"; });
+    var sold     = items.filter(function(i) { return i.status === "sold"; });
+
+    var html = "";
+
+    function renderGroup(label, group) {
+      if (group.length === 0) return "";
+      var h = "<div class='picker-section-label'>" + label + "</div>";
+      group.forEach(function(item) {
+        var price = item.buyPrice || 0;
+        var priceStr = cur === "BGN"
+          ? price.toFixed(2) + " " + sym
+          : sym + price.toFixed(2);
+        h += "<div class='picker-item' onclick='pickItem(" +
+          JSON.stringify(item.name).replace(/'/g, "&#39;") + "," +
+          item.qty + "," +
+          price +
+          ")'>" +
+          "<div class='picker-item-info'>" +
+            "<div class='picker-item-name'>" + escapePickerHtml(item.name) + (item.qty > 1 ? " ×" + item.qty : "") + "</div>" +
+            "<div class='picker-item-meta'>" + item.condition + "</div>" +
+          "</div>" +
+          "<span class='picker-item-price'>" + priceStr + "</span>" +
+          "</div>";
+      });
+      return h;
+    }
+
+    html += renderGroup("In stock / Listed", instock);
+    html += renderGroup("Sold", sold);
+    body.innerHTML = html;
+  }
+
+  function pickItem(name, qty, price) {
+    addLine(name, qty, price);
+    closeAddModal();
+    showToast("Added: " + name, "success");
+  }
+
+  function addManual() {
+    var name  = document.getElementById("manualName").value.trim();
+    var qty   = parseInt(document.getElementById("manualQty").value)    || 1;
+    var price = parseFloat(document.getElementById("manualPrice").value) || 0;
+    if (!name) {
+      document.getElementById("manualName").focus();
+      return;
+    }
+    addLine(name, qty, price || undefined);
+    closeAddModal();
+    showToast("Added: " + name, "success");
+  }
+
+  function escapePickerHtml(str) {
+    var d = document.createElement("div");
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  // Close on overlay click
+  document.getElementById("pickerOverlay").addEventListener("click", function(e) {
+    if (e.target === this) closeAddModal();
+  });
+
+  // Enter key in manual fields
+  ["manualName","manualQty","manualPrice"].forEach(function(id) {
+    document.getElementById(id).addEventListener("keydown", function(e) {
+      if (e.key === "Enter") addManual();
+    });
+  });
+
+</script>
+
+<script>
+  var THEME_KEY = "kit_theme";
+  function applyTheme(theme) {
+    var icon = document.getElementById("themeIcon");
+    if (icon) icon.textContent = theme === "light" ? "☾" : "☀";
+    var r = document.documentElement.style;
+    if (theme === "light") {
+      r.setProperty("--bg","#f4f6f8"); r.setProperty("--surface","#ffffff");
+      r.setProperty("--surface2","#f0f2f5"); r.setProperty("--border","#d0d7de");
+      r.setProperty("--border2","#c8d0da"); r.setProperty("--text","#1c2128");
+      r.setProperty("--muted","#656d76"); r.setProperty("--muted2","#9198a1");
+      r.setProperty("--accent","#0969da"); r.setProperty("--accent-dim","rgba(9,105,218,0.1)");
+      r.setProperty("--accent-mid","rgba(9,105,218,0.3)"); r.setProperty("--danger","#cf222e");
+    } else {
+      r.setProperty("--bg","#0d1117"); r.setProperty("--surface","#161b22");
+      r.setProperty("--surface2","#1c2128"); r.setProperty("--border","#21262d");
+      r.setProperty("--border2","#30363d"); r.setProperty("--text","#E6EDF3");
+      r.setProperty("--muted","#7d8590"); r.setProperty("--muted2","#484f58");
+      r.setProperty("--accent","#4A7FB5"); r.setProperty("--accent-dim","rgba(74,127,181,0.1)");
+      r.setProperty("--accent-mid","rgba(74,127,181,0.3)"); r.setProperty("--danger","#f85149");
+    }
+  }
+  function toggleTheme() {
+    var current = localStorage.getItem(THEME_KEY) || "dark";
+    var next = current === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  }
+  (function() { applyTheme(localStorage.getItem(THEME_KEY) || "dark"); })();
+</script>
+<script>
+  function openSidebar() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("sidebarOverlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebarOverlay").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("sidebarOverlay").addEventListener("click", closeSidebar);
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeSidebar(); });
+</script>
+<script>
+  // Toast notifications
+  var _toastTimer = null;
+  function showToast(msg, type) {
+    var t = document.getElementById("kitToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "kitToast";
+      t.className = "toast";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.className = "toast " + (type || "");
+    clearTimeout(_toastTimer);
+    setTimeout(function() { t.classList.add("show"); }, 10);
+    _toastTimer = setTimeout(function() { t.classList.remove("show"); }, 2500);
+  }
+</script>
+</body>
+</html>

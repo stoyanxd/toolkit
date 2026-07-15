@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KIT — About</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>/* KIT — Polar Night Design System */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #0d1117;
+  --surface:    #161b22;
+  --surface2:   #1c2128;
+  --border:     #21262d;
+  --border2:    #30363d;
+  --accent:     #4A7FB5;
+  --accent-dim: rgba(74,127,181,0.1);
+  --accent-mid: rgba(74,127,181,0.3);
+  --text:       #E6EDF3;
+  --muted:      #7d8590;
+  --muted2:     #484f58;
+  --radius:     8px;
+  --danger:     #f85149;
+  --success:    #3fb950;
+  --warning:    #d29922;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 16px 60px;
+}
+
+/* Nav */
+nav {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+
+.logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-link {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.nav-link:hover { color: var(--text); background: var(--surface); }
+.nav-link.active { color: var(--text); background: var(--surface2); }
+
+/* Card */
+.card {
+  width: 100%;
+  max-width: 700px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.card-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* Fields */
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field.full { grid-column: 1 / -1; }
+
+label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+input, select, textarea {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+input::placeholder, textarea::placeholder { color: var(--muted2); }
+select option { background: var(--surface2); }
+textarea { resize: vertical; }
+
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 11px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary:hover { opacity: 0.88; }
+.btn-primary:active { transform: scale(0.99); }
+.btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  width: auto;
+}
+
+.btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+.btn-accent {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-mid);
+  color: var(--accent);
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  width: auto;
+}
+
+.btn-accent:hover { background: var(--accent-mid); }
+
+/* Spinner */
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Result */
+.result-card {
+  width: 100%;
+  max-width: 700px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: none;
+}
+.result-card.visible { display: block; }
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.result-actions { display: flex; gap: 8px; }
+
+.output-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Error */
+.error-box {
+  background: rgba(248,81,73,0.08);
+  border: 1px solid rgba(248,81,73,0.2);
+  color: var(--danger);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  margin-top: 12px;
+  display: none;
+}
+.error-box.visible { display: block; }
+
+/* Divider */
+.divider { height: 1px; background: var(--border); margin: 22px 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab {
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tab:hover { color: var(--text); border-color: var(--border2); background: var(--surface2); }
+.tab.active { background: var(--accent-dim); border-color: var(--accent-mid); color: var(--accent); font-weight: 600; }
+
+/* Tone pills */
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pill:hover { color: var(--text); }
+.pill.active { background: var(--accent-dim); border-color: var(--accent-mid); color: var(--accent); }
+
+@media (max-width: 480px) {
+  .fields { grid-template-columns: 1fr; }
+  .card, .result-card { padding: 18px; }
+  nav { flex-direction: column; gap: 12px; align-items: flex-start; }
+}
+
+  /* Mobile-first responsive pass */
+  @media (max-width: 600px) {
+    body { padding: 16px 12px 48px; }
+    nav { flex-wrap: wrap; gap: 8px; }
+    .nav-links { flex-wrap: wrap; gap: 2px; }
+    .nav-link { font-size: 0.72rem; padding: 4px 8px; }
+    .card { padding: 16px; border-radius: 10px; }
+    .result-card { padding: 16px; border-radius: 10px; }
+    .fields { grid-template-columns: 1fr; gap: 10px; }
+    .btn-primary { padding: 12px; font-size: 0.9rem; }
+    .card-title { font-size: 1rem; }
+    .tabs { gap: 4px; }
+    .tab { font-size: 0.72rem; padding: 4px 9px; }
+    .pills { gap: 5px; }
+    .pill { font-size: 0.72rem; padding: 3px 10px; }
+    .result-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .result-actions { width: 100%; justify-content: flex-end; }
+  }
+
+  
+  /* Sidebar nav */
+  nav {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+  }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+
+  /* Hamburger button */
+  .menu-btn {
+    background: transparent;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    color: var(--muted);
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    transition: all 0.15s;
+  }
+  .menu-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Overlay */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 98;
+  }
+  .sidebar-overlay.open { display: block; }
+
+  /* Sidebar panel */
+  .sidebar {
+    position: fixed;
+    top: 0; right: -280px;
+    width: 260px;
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border2);
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.25s ease;
+    overflow-y: auto;
+  }
+  .sidebar.open { right: 0; }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .sidebar-logo span { color: var(--accent); }
+  .close-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+  .close-btn:hover { color: var(--text); }
+
+  .sidebar-links {
+    padding: 12px 0;
+    flex: 1;
+  }
+  .sidebar-link {
+    display: block;
+    padding: 10px 20px;
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+  .sidebar-link:hover {
+    color: var(--text);
+    background: var(--surface2);
+  }
+  .sidebar-link.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: var(--accent-dim);
+    font-weight: 500;
+  }
+  .sidebar-section {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 14px 20px 6px;
+  }
+  .sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--muted2);
+  }
+
+  
+  .about-section { margin-bottom: 28px; }
+  .about-section h2 {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .about-section p {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+  .about-section p span { color: var(--accent); font-weight: 500; }
+  .decision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .decision-box {
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .decision-box .d-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .decision-box .d-body {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .decision-box .d-body code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    background: var(--surface2);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+  .stack-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .stack-tag {
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-mid);
+    color: var(--accent);
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 4px 12px;
+  }
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .tl-item {
+    display: flex;
+    gap: 14px;
+    padding-bottom: 18px;
+    position: relative;
+  }
+  .tl-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 24px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border2);
+  }
+  .tl-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-mid);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tl-dot.done { background: var(--accent); }
+  .tl-content .tl-title { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+  .tl-content .tl-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  @media (max-width: 600px) {
+    .decision-grid { grid-template-columns: 1fr; }
+    body { padding: 16px 12px 48px; }
+    nav { flex-wrap: wrap; gap: 8px; }
+  }
+  
+  /* Toast notifications */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast.success { border-color: rgba(63,185,80,0.4); color: #3fb950; }
+  .toast.error   { border-color: rgba(248,81,73,0.4);  color: #f85149; }
+
+  </style>
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a class="sidebar-logo" href="index.html"><span>KIT</span></a>
+    <button class="close-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <div class="sidebar-links">
+    <a class="sidebar-link" href="index.html">Home</a>
+    <div class="sidebar-section">Calculators</div>
+    <a class="sidebar-link" href="margin-calc.html">Margin Calculator</a>
+    <a class="sidebar-link" href="bulk-calc.html">Bulk Calculator</a>
+    <a class="sidebar-link" href="deal-scorer.html">Deal Scorer</a>
+    <a class="sidebar-link" href="currency.html">Currency Converter</a>
+    <div class="sidebar-section">AI Tools</div>
+    <a class="sidebar-link" href="email-gen-general.html">Email Generator</a>
+    <a class="sidebar-link" href="email-gen-gemini.html">Supplier Email</a>
+    <a class="sidebar-link" href="email-gen-groq.html">Supplier Email (Groq)</a>
+    <a class="sidebar-link" href="product-desc.html">Product Description</a>
+    <div class="sidebar-section">Trackers & Documents</div>
+    <a class="sidebar-link" href="inventory.html">Inventory Tracker</a>
+    <a class="sidebar-link" href="offer-builder.html">Offer Builder</a>
+    <div class="sidebar-section">Info</div>
+    <a class="sidebar-link active" href="about.html">About / Architecture</a>
+  </div>
+  <div class="sidebar-footer">KIT — electronics reseller toolkit</div>
+</div>
+
+<nav>
+  <a class="logo" href="index.html"><span>KIT</span></a>
+  <div class="nav-right">
+    <button id="themeToggle" onclick="toggleTheme()" style="background:transparent;border:1px solid var(--border2);border-radius:6px;color:var(--muted);padding:5px 10px;cursor:pointer;font-size:0.82rem;line-height:1;transition:all 0.15s" title="Toggle theme"><span id="themeIcon">☀</span></button>
+    <button class="menu-btn" onclick="openSidebar()" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<div class="card" style="max-width:700px">
+  <div class="card-title">About KIT</div>
+  <div class="card-sub">Why it was built, how it works, and what was learned.</div>
+
+  <div class="divider"></div>
+
+  <!-- Origin -->
+  <div class="about-section">
+    <h2>The problem</h2>
+    <p>I work as a consultant at a <span>B2B refurbished electronics company</span> in Bulgaria — handling procurement, supplier outreach, pricing, and order management. Every day involved the same repetitive tasks: calculating margins with pen and paper, copy-pasting supplier email templates, rewriting product descriptions from scratch.</p>
+    <p>KIT was built to replace all of that. Every tool in it solves a problem I actually face at work.</p>
+  </div>
+
+  <!-- Stack -->
+  <div class="about-section">
+    <h2>Stack</h2>
+    <div class="stack-row">
+      <span class="stack-tag">Vanilla JavaScript</span>
+      <span class="stack-tag">HTML + CSS</span>
+      <span class="stack-tag">Google Gemini API</span>
+      <span class="stack-tag">Frankfurter API</span>
+      <span class="stack-tag">localStorage</span>
+      <span class="stack-tag">Cloudflare Pages</span>
+    </div>
+    <p>No frameworks. No build step. No dependencies. Every tool is a single self-contained HTML file that runs entirely in the browser.</p>
+  </div>
+
+  <!-- Technical decisions -->
+  <div class="about-section">
+    <h2>Technical decisions</h2>
+    <div class="decision-grid">
+      <div class="decision-box">
+        <div class="d-title">No framework</div>
+        <div class="d-body">Deliberate choice. Every file is portable and works offline. No <code>npm install</code>, no build pipeline, no breakage. A reseller can download one <code>.html</code> file and use it immediately.</div>
+      </div>
+      <div class="decision-box">
+        <div class="d-title">Gemini over Claude or Groq</div>
+        <div class="d-body">Gemini passes its API key as a URL parameter (<code>?key=</code>), not in headers. This means it works from <code>file://</code> without CORS restrictions. Claude and Groq use <code>Authorization</code> headers which browsers block in local file context — a real debugging challenge that deepened my understanding of browser security.</div>
+      </div>
+      <div class="decision-box">
+        <div class="d-title">Frankfurter for FX rates</div>
+        <div class="d-body">Completely free, no authentication, no rate limits for reasonable use. For a daily-use personal tool this is the right tradeoff over paid FX APIs.</div>
+      </div>
+      <div class="decision-box">
+        <div class="d-title">localStorage for state</div>
+        <div class="d-body">No backend means no auth infrastructure. For a single-user tool this is the right call — instant persistence, zero server costs, works offline. API key, theme, inventory and history all persist across sessions.</div>
+      </div>
+      <div class="decision-box">
+        <div class="d-title">Polar Night design system</div>
+        <div class="d-body">CSS custom properties (<code>var(--bg)</code>, <code>var(--accent)</code> etc.) shared across all files via inline styles. Light/dark mode switches the entire palette by updating <code>:root</code> properties at runtime — no class toggling, no duplicate CSS.</div>
+      </div>
+      <div class="decision-box">
+        <div class="d-title">Sidebar over navbar</div>
+        <div class="d-body">9 tools in a top navbar overflows on mobile. A hamburger sidebar scales cleanly to any number of tools, works on all screen sizes, and is a common real-world pattern worth knowing how to build from scratch.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tools built -->
+  <div class="about-section">
+    <h2>What was built</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot done"></div><div class="tl-content"><div class="tl-title">Margin Calculator</div><div class="tl-sub">Buy price, fees, VAT, target margin → profit, gross margin %, suggested sell price</div></div></div>
+      <div class="tl-item"><div class="tl-dot done"></div><div class="tl-content"><div class="tl-title">Email Generator</div><div class="tl-sub">Any professional email — 7 categories, 6 tones, 6 languages — powered by Gemini</div></div></div>
+      <div class="tl-item"><div class="tl-dot done"></div><div class="tl-content"><div class="tl-title">Supplier Email Generator</div><div class="tl-sub">B2B procurement emails — orders, inquiries, negotiations. Gemini + Groq versions</div></div></div>
+      <div class="tl-item"><div class="tl-dot done"></div><div class="tl-content"><div class="tl-title">Product Description Generator</div><div class="tl-sub">Marketplace listings for any device, any condition, any platform. 5 writing styles</div></div></div>
+      <div class="tl-item"><div class="tl-dot done"></div><div class="tl-content"><div class="tl-title">Inventory Tracker</div><div class="tl-sub">Full CRUD — add, edit, delete stock. Cost basis, status tracking, persisted in localStorage</div></div></div>
+      <div class="tl-item"><div class="tl-dot done"></div><div class="tl-content"><div class="tl-title">Currency Converter</div><div class="tl-sub">Live BGN/EUR/USD/GBP/RON/CHF rates via Frankfurter API — no key needed</div></div></div>
+      <div class="tl-item"><div class="tl-dot done"></div><div class="tl-content"><div class="tl-title">Deal Scorer</div><div class="tl-sub">Weighted score across margin, demand, condition, supplier trust, liquidity — with tips</div></div></div>
+      <div class="tl-item"><div class="tl-dot done"></div><div class="tl-content"><div class="tl-title">Offer Builder</div><div class="tl-sub">B2B purchase offer with line items, VAT, totals — exports to PDF via browser print</div></div></div>
+    </div>
+  </div>
+
+  <!-- Background -->
+  <div class="about-section">
+    <h2>Background</h2>
+    <p>Economic Informatics at <span>Plovdiv University "Paisii Hilendarski"</span> — where business operations and computer science intersect. JavaScript path at <span>SoftUni</span>. KIT is where both came together: a tool built by someone who understands the business problem they're solving, not just the code.</p>
+  </div>
+
+</div>
+
+<script>
+  function openSidebar() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("sidebarOverlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebarOverlay").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("sidebarOverlay").addEventListener("click", closeSidebar);
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeSidebar(); });
+</script>
+<script>
+  var THEME_KEY = "kit_theme";
+  function applyTheme(theme) {
+    var icon = document.getElementById("themeIcon");
+    if (icon) icon.textContent = theme === "light" ? "☾" : "☀";
+    var r = document.documentElement.style;
+    if (theme === "light") {
+      r.setProperty("--bg","#f4f6f8"); r.setProperty("--surface","#ffffff");
+      r.setProperty("--surface2","#f0f2f5"); r.setProperty("--border","#d0d7de");
+      r.setProperty("--border2","#c8d0da"); r.setProperty("--text","#1c2128");
+      r.setProperty("--muted","#656d76"); r.setProperty("--muted2","#9198a1");
+      r.setProperty("--accent","#0969da"); r.setProperty("--accent-dim","rgba(9,105,218,0.1)");
+      r.setProperty("--accent-mid","rgba(9,105,218,0.3)");
+    } else {
+      r.setProperty("--bg","#0d1117"); r.setProperty("--surface","#161b22");
+      r.setProperty("--surface2","#1c2128"); r.setProperty("--border","#21262d");
+      r.setProperty("--border2","#30363d"); r.setProperty("--text","#E6EDF3");
+      r.setProperty("--muted","#7d8590"); r.setProperty("--muted2","#484f58");
+      r.setProperty("--accent","#4A7FB5"); r.setProperty("--accent-dim","rgba(74,127,181,0.1)");
+      r.setProperty("--accent-mid","rgba(74,127,181,0.3)");
+    }
+  }
+  function toggleTheme() {
+    var current = localStorage.getItem(THEME_KEY) || "dark";
+    var next = current === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  }
+  (function() { applyTheme(localStorage.getItem(THEME_KEY) || "dark"); })();
+</script>
+<script>
+  // Toast notifications
+  var _toastTimer = null;
+  function showToast(msg, type) {
+    var t = document.getElementById("kitToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "kitToast";
+      t.className = "toast";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.className = "toast " + (type || "");
+    clearTimeout(_toastTimer);
+    setTimeout(function() { t.classList.add("show"); }, 10);
+    _toastTimer = setTimeout(function() { t.classList.remove("show"); }, 2500);
+  }
+</script>
+</body>
+</html>

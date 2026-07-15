@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KIT — Email Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>/* KIT — Polar Night Design System */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #0d1117;
+  --surface:    #161b22;
+  --surface2:   #1c2128;
+  --border:     #21262d;
+  --border2:    #30363d;
+  --accent:     #4A7FB5;
+  --accent-dim: rgba(74,127,181,0.1);
+  --accent-mid: rgba(74,127,181,0.3);
+  --text:       #E6EDF3;
+  --muted:      #7d8590;
+  --muted2:     #484f58;
+  --radius:     8px;
+  --danger:     #f85149;
+  --success:    #3fb950;
+  --warning:    #d29922;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 16px 60px;
+}
+
+/* Nav */
+nav {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+
+.logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-link {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.nav-link:hover { color: var(--text); background: var(--surface); }
+.nav-link.active { color: var(--text); background: var(--surface2); }
+
+/* Card */
+.card {
+  width: 100%;
+  max-width: 700px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.card-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* Fields */
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field.full { grid-column: 1 / -1; }
+
+label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+input, select, textarea {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+input::placeholder, textarea::placeholder { color: var(--muted2); }
+select option { background: var(--surface2); }
+textarea { resize: vertical; }
+
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 11px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary:hover { opacity: 0.88; }
+.btn-primary:active { transform: scale(0.99); }
+.btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  width: auto;
+}
+
+.btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+.btn-accent {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-mid);
+  color: var(--accent);
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  width: auto;
+}
+
+.btn-accent:hover { background: var(--accent-mid); }
+
+/* Spinner */
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Result */
+.result-card {
+  width: 100%;
+  max-width: 700px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 24px 28px;
+  display: none;
+}
+.result-card.visible { display: block; }
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.result-actions { display: flex; gap: 8px; }
+
+.output-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Error */
+.error-box {
+  background: rgba(248,81,73,0.08);
+  border: 1px solid rgba(248,81,73,0.2);
+  color: var(--danger);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  margin-top: 12px;
+  display: none;
+}
+.error-box.visible { display: block; }
+
+/* Divider */
+.divider { height: 1px; background: var(--border); margin: 22px 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab {
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tab:hover { color: var(--text); border-color: var(--border2); background: var(--surface2); }
+.tab.active { background: var(--accent-dim); border-color: var(--accent-mid); color: var(--accent); font-weight: 600; }
+
+/* Tone pills */
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pill:hover { color: var(--text); }
+.pill.active { background: var(--accent-dim); border-color: var(--accent-mid); color: var(--accent); }
+
+@media (max-width: 480px) {
+  .fields { grid-template-columns: 1fr; }
+  .card, .result-card { padding: 18px; }
+  nav { flex-direction: column; gap: 12px; align-items: flex-start; }
+}
+
+  /* Mobile-first responsive pass */
+  @media (max-width: 600px) {
+    body { padding: 16px 12px 48px; }
+    nav { flex-wrap: wrap; gap: 8px; }
+    .nav-links { flex-wrap: wrap; gap: 2px; }
+    .nav-link { font-size: 0.72rem; padding: 4px 8px; }
+    .card { padding: 16px; border-radius: 10px; }
+    .result-card { padding: 16px; border-radius: 10px; }
+    .fields { grid-template-columns: 1fr; gap: 10px; }
+    .btn-primary { padding: 12px; font-size: 0.9rem; }
+    .card-title { font-size: 1rem; }
+    .tabs { gap: 4px; }
+    .tab { font-size: 0.72rem; padding: 4px 9px; }
+    .pills { gap: 5px; }
+    .pill { font-size: 0.72rem; padding: 3px 10px; }
+    .result-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .result-actions { width: 100%; justify-content: flex-end; }
+  }
+
+  
+  /* Sidebar nav */
+  nav {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+  }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+
+  /* Hamburger button */
+  .menu-btn {
+    background: transparent;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    color: var(--muted);
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    transition: all 0.15s;
+  }
+  .menu-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Overlay */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 98;
+  }
+  .sidebar-overlay.open { display: block; }
+
+  /* Sidebar panel */
+  .sidebar {
+    position: fixed;
+    top: 0; right: -280px;
+    width: 260px;
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border2);
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.25s ease;
+    overflow-y: auto;
+  }
+  .sidebar.open { right: 0; }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .sidebar-logo span { color: var(--accent); }
+  .close-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+  .close-btn:hover { color: var(--text); }
+
+  .sidebar-links {
+    padding: 12px 0;
+    flex: 1;
+  }
+  .sidebar-link {
+    display: block;
+    padding: 10px 20px;
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+  .sidebar-link:hover {
+    color: var(--text);
+    background: var(--surface2);
+  }
+  .sidebar-link.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: var(--accent-dim);
+    font-weight: 500;
+  }
+  .sidebar-section {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 14px 20px 6px;
+  }
+  .sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--muted2);
+  }
+
+  
+  /* Toast notifications */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast.success { border-color: rgba(63,185,80,0.4); color: #3fb950; }
+  .toast.error   { border-color: rgba(248,81,73,0.4);  color: #f85149; }
+
+  
+  /* Generation history */
+  .history-section {
+    width: 100%;
+    max-width: 700px;
+    margin-top: 16px;
+  }
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .history-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .history-clear {
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    width: auto;
+  }
+  .history-clear:hover { color: var(--danger); }
+  .history-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .history-item:hover { border-color: var(--accent); }
+  .history-item-meta {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .history-item-preview {
+    font-size: 0.82rem;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .history-empty {
+    font-size: 0.82rem;
+    color: var(--muted2);
+    text-align: center;
+    padding: 16px;
+  }
+
+  </style>
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a class="sidebar-logo" href="index.html"><span>KIT</span></a>
+    <button class="close-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <div class="sidebar-links">
+    <a class="sidebar-link" href="index.html">Home</a>
+    <div class="sidebar-section">Calculators</div>
+    <a class="sidebar-link" href="margin-calc.html">Margin Calculator</a>
+    <a class="sidebar-link" href="bulk-calc.html">Bulk Calculator</a>
+    <a class="sidebar-link" href="deal-scorer.html">Deal Scorer</a>
+    <a class="sidebar-link" href="currency.html">Currency Converter</a>
+    <div class="sidebar-section">AI Tools</div>
+    <a class="sidebar-link active" href="email-gen-general.html">Email Generator</a>
+    <a class="sidebar-link" href="email-gen-gemini.html">Supplier Email</a>
+    <a class="sidebar-link" href="email-gen-groq.html">Supplier Email (Groq)</a>
+    <a class="sidebar-link" href="product-desc.html">Product Description</a>
+    <div class="sidebar-section">Trackers & Documents</div>
+    <a class="sidebar-link" href="inventory.html">Inventory Tracker</a>
+    <a class="sidebar-link" href="offer-builder.html">Offer Builder</a>
+    <div class="sidebar-section">Info</div>
+    <a class="sidebar-link" href="about.html">About / Architecture</a>
+  </div>
+  <div class="sidebar-footer">KIT — electronics reseller toolkit</div>
+</div>
+
+<nav>
+  <a class="logo" href="index.html"><span>KIT</span></a>
+  <div class="nav-right">
+    <button id="themeToggle" onclick="toggleTheme()" style="background:transparent;border:1px solid var(--border2);border-radius:6px;color:var(--muted);padding:5px 10px;cursor:pointer;font-size:0.82rem;line-height:1;transition:all 0.15s" title="Toggle theme"><span id="themeIcon">☀</span></button>
+    <button class="menu-btn" onclick="openSidebar()" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<div class="card">
+  <div class="card-title">Email Generator</div>
+  <div class="card-sub">Any email, any context, any tone.</div>
+
+  <div class="fields">
+    <div class="field full">
+      <label>Gemini API Key</label>
+      <input type="password" id="apiKey" placeholder="AIza..."/>
+    </div>
+  </div>
+
+  <div style="margin-bottom:6px;">
+    <div style="font-size:0.72rem; font-weight:500; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:8px;">Category</div>
+    <div class="tabs" id="categoryTabs">
+      <div class="tab active" data-cat="business">Business</div>
+      <div class="tab" data-cat="supplier">Supplier</div>
+      <div class="tab" data-cat="customer">Customer</div>
+      <div class="tab" data-cat="hr">HR / Job</div>
+      <div class="tab" data-cat="followup">Follow-Up</div>
+      <div class="tab" data-cat="complaint">Complaint</div>
+      <div class="tab" data-cat="custom">Custom</div>
+    </div>
+  </div>
+
+  <div class="fields">
+    <div class="field">
+      <label>Email Type</label>
+      <select id="emailType"></select>
+    </div>
+    <div class="field">
+      <label>Language</label>
+      <select id="language">
+        <option>English</option>
+        <option>Bulgarian</option>
+        <option>German</option>
+        <option>Romanian</option>
+        <option>French</option>
+        <option>Spanish</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>From</label>
+      <input type="text" id="fromName" placeholder="Your name or company"/>
+    </div>
+    <div class="field">
+      <label>To</label>
+      <input type="text" id="toName" placeholder="Recipient name or company"/>
+    </div>
+    <div class="field full">
+      <label>What is this email about?</label>
+      <textarea id="context" rows="3" placeholder="Describe what you want to say..."></textarea>
+    </div>
+    <div class="field full">
+      <label>Extra Instructions</label>
+      <textarea id="notes" rows="2" placeholder="e.g. Keep it short, mention our last order, ask for a callback..."></textarea>
+    </div>
+  </div>
+
+  <div style="margin-bottom:14px;">
+    <div style="font-size:0.72rem; font-weight:500; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:8px;">Tone</div>
+    <div class="pills" id="tonePills">
+      <div class="pill active" data-tone="Professional">Professional</div>
+      <div class="pill" data-tone="Friendly">Friendly</div>
+      <div class="pill" data-tone="Formal">Formal</div>
+      <div class="pill" data-tone="Direct">Direct</div>
+      <div class="pill" data-tone="Assertive">Assertive</div>
+      <div class="pill" data-tone="Casual">Casual</div>
+    </div>
+  </div>
+
+  <button class="btn-primary" id="generateBtn" onclick="generate()">
+    <div class="spinner" id="spinner"></div>
+    <span id="btnText">Generate Email</span>
+  </button>
+  <div class="error-box" id="errorBox"></div>
+</div>
+
+<div class="result-card" id="resultCard">
+  <div class="result-header">
+    <div class="result-label">Generated Email</div>
+    <div class="result-actions">
+      <button class="btn-ghost" onclick="generate()">Regenerate</button>
+      <button class="btn-accent" onclick="copyOutput()">Copy</button>
+    </div>
+  </div>
+  <div class="output-text" id="output"></div>
+
+<div class="history-section">
+  <div class="history-header">
+    <span class="history-title">Recent generations</span>
+    <button class="history-clear" onclick="clearHistory()">Clear</button>
+  </div>
+  <div id="historyWrap"></div>
+</div>
+
+</div>
+
+<script>
+  const categories = {
+    business: ['Business Proposal','Partnership Inquiry','Meeting Request','Project Update','Invoice / Payment Request','Thank You / Appreciation'],
+    supplier: ['New Supplier Inquiry','Place an Order','Pre-Order Request','Payment Confirmation','Delivery Follow-Up','Price Negotiation','Return / Refund Request'],
+    customer: ['Welcome / Onboarding','Order Confirmation','Shipping Update','Issue Resolution','Refund / Compensation','Feedback Request'],
+    hr:       ['Job Application','Interview Request','Job Offer','Resignation','Reference Request','Salary Negotiation'],
+    followup: ['Follow-Up on Email','Follow-Up on Meeting','Follow-Up on Proposal','Follow-Up on Order','Gentle Reminder','Urgent Reminder'],
+    complaint:['Complaint About Product','Complaint About Service','Complaint About Delivery','Escalation','Demand for Refund'],
+    custom:   ['Custom Email (describe below)']
+  };
+
+  let selectedTone = 'Professional';
+
+  function updateTypes(cat) {
+    const sel = document.getElementById('emailType');
+    sel.innerHTML = '';
+    categories[cat].forEach(t => {
+      const o = document.createElement('option');
+      o.textContent = t;
+      sel.appendChild(o);
+    });
+  }
+  updateTypes('business');
+
+  document.getElementById('categoryTabs').addEventListener('click', e => {
+    const tab = e.target.closest('.tab');
+    if (!tab) return;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    updateTypes(tab.dataset.cat);
+  });
+
+  document.getElementById('tonePills').addEventListener('click', e => {
+    const pill = e.target.closest('.pill');
+    if (!pill) return;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    selectedTone = pill.dataset.tone;
+  });
+
+  async function generate() {
+    const apiKey   = document.getElementById('apiKey').value.trim();
+    const type     = document.getElementById('emailType').value;
+    const language = document.getElementById('language').value;
+    const from     = document.getElementById('fromName').value.trim();
+    const to       = document.getElementById('toName').value.trim();
+    const context  = document.getElementById('context').value.trim();
+    const notes    = document.getElementById('notes').value.trim();
+
+    document.getElementById('errorBox').classList.remove('visible');
+    if (!apiKey)  { showError('Gemini API key required — get it free at aistudio.google.com/apikey'); return; }
+    if (!context) { showError('Please describe what this email is about.'); return; }
+
+    setLoading(true);
+
+    const prompt = `You are an expert email writer.
+Write a ${type} email.
+From: ${from || 'the sender'}
+To: ${to || 'the recipient'}
+Language: ${language}
+Tone: ${selectedTone}
+About: ${context}
+${notes ? `Additional instructions: ${notes}` : ''}
+Requirements: subject line first (format: "Subject: ..."), tone must be ${selectedTone}, write in ${language}, concise and clear, no filler, no placeholders. Write only the email.`;
+
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      if (data.error) { showError(data.error.message); return; }
+      var _txt = data.candidates[0].content.parts[0].text;
+      document.getElementById('output').textContent = _txt;
+      saveToHistory(new Date().toLocaleTimeString(), _txt);
+      showToast('Generated ✓', 'success');
+      document.getElementById('resultCard').classList.add('visible');
+      document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch(e) { showError(e.message); }
+    finally { setLoading(false); }
+  }
+
+  function setLoading(on) {
+    document.getElementById('generateBtn').disabled = on;
+    document.getElementById('spinner').style.display = on ? 'block' : 'none';
+    document.getElementById('btnText').textContent = on ? 'Generating...' : 'Generate Email';
+  }
+
+  function showError(msg) {
+    const b = document.getElementById('errorBox');
+    b.textContent = '⚠ ' + msg;
+    b.classList.add('visible');
+    setLoading(false);
+  }
+
+  async function copyOutput() {
+    await navigator.clipboard.writeText(document.getElementById('output').textContent);
+    const b = document.querySelector('.btn-accent');
+    b.textContent = 'Copied!';
+    setTimeout(() => b.textContent = 'Copy', 2000);
+  }
+
+  document.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'Enter') generate(); });
+
+  // Load saved Gemini API key from localStorage
+  (function() {
+    var saved = localStorage.getItem("kit_gemini_api_key");
+    if (saved) {
+      var el = document.getElementById("apiKey");
+      if (el && !el.value) el.value = saved;
+    }
+  })();
+
+  // Save key to localStorage whenever it changes
+  document.addEventListener("DOMContentLoaded", function() {
+    var el = document.getElementById("apiKey");
+    if (el) {
+      el.addEventListener("change", function() {
+        if (el.value.trim()) localStorage.setItem("kit_gemini_api_key", el.value.trim());
+      });
+    }
+  });
+
+</script>
+<script>
+  var THEME_KEY = "kit_theme";
+
+  function applyTheme(theme) {
+    var icon = document.getElementById("themeIcon");
+    if (icon) icon.textContent = theme === "light" ? "☾" : "☀";
+    var r = document.documentElement.style;
+    if (theme === "light") {
+      r.setProperty("--bg",         "#f4f6f8");
+      r.setProperty("--surface",    "#ffffff");
+      r.setProperty("--surface2",   "#f0f2f5");
+      r.setProperty("--border",     "#d0d7de");
+      r.setProperty("--border2",    "#c8d0da");
+      r.setProperty("--text",       "#1c2128");
+      r.setProperty("--muted",      "#656d76");
+      r.setProperty("--muted2",     "#9198a1");
+      r.setProperty("--accent",     "#0969da");
+      r.setProperty("--accent-dim", "rgba(9,105,218,0.1)");
+      r.setProperty("--accent-mid", "rgba(9,105,218,0.3)");
+      r.setProperty("--danger",     "#cf222e");
+      r.setProperty("--success",    "#1a7f37");
+      r.setProperty("--warning",    "#9a6700");
+    } else {
+      r.setProperty("--bg",         "#0d1117");
+      r.setProperty("--surface",    "#161b22");
+      r.setProperty("--surface2",   "#1c2128");
+      r.setProperty("--border",     "#21262d");
+      r.setProperty("--border2",    "#30363d");
+      r.setProperty("--text",       "#E6EDF3");
+      r.setProperty("--muted",      "#7d8590");
+      r.setProperty("--muted2",     "#484f58");
+      r.setProperty("--accent",     "#4A7FB5");
+      r.setProperty("--accent-dim", "rgba(74,127,181,0.1)");
+      r.setProperty("--accent-mid", "rgba(74,127,181,0.3)");
+      r.setProperty("--danger",     "#f85149");
+      r.setProperty("--success",    "#3fb950");
+      r.setProperty("--warning",    "#d29922");
+    }
+  }
+
+  function toggleTheme() {
+    var current = localStorage.getItem(THEME_KEY) || "dark";
+    var next = current === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  }
+
+  (function() {
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+  })();
+</script>
+<script>
+  function openSidebar() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("sidebarOverlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebarOverlay").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("sidebarOverlay").addEventListener("click", closeSidebar);
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeSidebar(); });
+</script>
+<script>
+  // Toast notifications
+  var _toastTimer = null;
+  function showToast(msg, type) {
+    var t = document.getElementById("kitToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "kitToast";
+      t.className = "toast";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.className = "toast " + (type || "");
+    clearTimeout(_toastTimer);
+    setTimeout(function() { t.classList.add("show"); }, 10);
+    _toastTimer = setTimeout(function() { t.classList.remove("show"); }, 2500);
+  }
+</script>
+<script>
+  // Generation history
+  var HIST_KEY = "kit_history_email_general";
+  var MAX_HIST = 8;
+
+  function saveToHistory(label, text) {
+    var items = getHistory();
+    items.unshift({
+      label: label,
+      text: text,
+      ts: new Date().toLocaleString()
+    });
+    if (items.length > MAX_HIST) items = items.slice(0, MAX_HIST);
+    localStorage.setItem(HIST_KEY, JSON.stringify(items));
+    renderHistory();
+  }
+
+  function getHistory() {
+    try { return JSON.parse(localStorage.getItem(HIST_KEY)) || []; }
+    catch(e) { return []; }
+  }
+
+  function clearHistory() {
+    localStorage.removeItem(HIST_KEY);
+    renderHistory();
+    showToast("History cleared");
+  }
+
+  function renderHistory() {
+    var wrap = document.getElementById("historyWrap");
+    if (!wrap) return;
+    var items = getHistory();
+    if (items.length === 0) {
+      wrap.innerHTML = "<div class='history-empty'>No history yet — generated results will appear here.</div>";
+      return;
+    }
+    var html = "";
+    items.forEach(function(item, i) {
+      html += "<div class='history-item' onclick='loadHistory(" + i + ")'>" +
+        "<div class='history-item-meta'><span>" + item.label + "</span><span>" + item.ts + "</span></div>" +
+        "<div class='history-item-preview'>" + item.text.slice(0, 120).replace(/</g,'&lt;') + "...</div>" +
+        "</div>";
+    });
+    wrap.innerHTML = html;
+  }
+
+  function loadHistory(i) {
+    var items = getHistory();
+    if (!items[i]) return;
+    document.getElementById("output").textContent = items[i].text;
+    var rc = document.getElementById("resultCard");
+    rc.classList.add("visible");
+    rc.scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast("Loaded from history");
+  }
+
+  renderHistory();
+</script>
+</body>
+</html>
