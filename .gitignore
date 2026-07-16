@@ -5,3 +5,7 @@
 skills-lock.json
 node_modules/
 .worktrees/
+
+# Manual verification artifacts (screenshots, MCP browser sessions)
+*.png
+.playwright-mcp/

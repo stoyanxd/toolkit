@@ -11,12 +11,15 @@ Built out of a real need — I work as a consultant at a B2B refurbished electro
 | Tool | Description | API |
 |---|---|---|
 | **Margin Calculator** | Buy price, fees, VAT, target margin → profit, gross margin %, suggested sell price | None |
+| **Bulk Calculator** | Calculate margins for multiple products at once — paste a list or edit inline, export CSV | None |
+| **Deal Scorer** | Rate any deal across margin, demand, condition, supplier trust, and liquidity | None |
+| **Currency Converter** | Live BGN / EUR / USD / GBP / RON / CHF rates for cross-border deals | Frankfurter |
 | **Email Generator** | Any professional email — business, HR, follow-up, complaint — with tone and language control | Gemini |
 | **Supplier Email Generator** | B2B procurement emails — orders, inquiries, negotiations, complaints | Gemini |
+| **Supplier Email (Groq)** | Same as Supplier Email but powered by Groq's free Llama 3.3 70B model | Groq |
 | **Product Description Generator** | Marketplace-ready listings for any device, condition, and platform | Gemini |
 | **Inventory Tracker** | Full CRUD stock tracker — add items, track condition, cost basis, and sell status | None |
-| **Currency Converter** | Live BGN / EUR / USD / GBP / RON / CHF rates for cross-border deals | Frankfurter |
-| **Supplier Email (Groq)** | Same as Supplier Email but powered by Groq's free Llama 3.3 70B model | Groq |
+| **Offer Builder** | B2B purchase offers with line items, VAT, totals, and an inventory picker — export directly to PDF | None |
 
 ---
 
@@ -72,13 +75,22 @@ Then open `http://localhost:5173` in your browser. All pages share one real orig
 ```
 KIT/
 ├── index.html              # Dashboard — links all tools, API key storage
+├── styles.css              # Shared design system (theme, layout, components)
+├── app.js                  # Shared behavior — sidebar, theme toggle, API key helpers
+├── favicon.svg             # Site favicon
+├── icon-mark.svg           # Brand mark used across pages
+├── serve.js                # Zero-dependency local static server (fixes file:// localStorage isolation)
 ├── margin-calc.html        # Margin Calculator
+├── bulk-calc.html          # Bulk Calculator
+├── deal-scorer.html        # Deal Scorer
+├── currency.html           # Currency Converter
 ├── email-gen-general.html  # General Email Generator (Gemini)
 ├── email-gen-gemini.html   # Supplier Email Generator (Gemini)
 ├── email-gen-groq.html     # Supplier Email Generator (Groq)
 ├── product-desc.html       # Product Description Generator (Gemini)
 ├── inventory.html          # Inventory Tracker
-└── currency.html           # Currency Converter
+├── offer-builder.html      # Offer Builder (PDF export)
+└── about.html              # About / architecture page
 ```
 
 ---
