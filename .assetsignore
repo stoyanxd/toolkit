@@ -1,0 +1,16 @@
+.git
+.gitignore
+.github
+.claude
+.agents
+.superpowers
+.worktrees
+.wrangler
+docs
+node_modules
+*.png
+.playwright-mcp
+skills-lock.json
+wrangler.jsonc
+.assetsignore
+README.md
