@@ -25,7 +25,7 @@ Built out of a real need — I work as a consultant at a B2B refurbished electro
 
 ## Live demo
 
-> [**kit-app.pages.dev**](https://kit-app.pages.dev) *(deploy link — update after Cloudflare Pages setup)*
+> [**toolkit.stoyan-g-georgiev02.workers.dev**](https://toolkit.stoyan-g-georgiev02.workers.dev/)
 
 ---
 
