@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KIT — Grading Helper</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="app.js" defer></script>
+  <style>
+  /* Grading Helper extras */
+  .grade-badge-wrap {
+    display: flex; flex-direction: column; align-items: center;
+    margin: 24px 0 20px;
+  }
+  .grade-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 4px solid var(--border2);
+    margin-bottom: 10px;
+    transition: border-color 0.4s, background 0.4s;
+  }
+  .grade-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.6rem; font-weight: 600; line-height: 1;
+  }
+  .grade-sub { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+  .grade-tag { font-size: 0.9rem; font-weight: 600; padding: 6px 18px; border-radius: 20px; margin-bottom: 20px; }
+  .desc-box {
+    background: var(--bg); border: 1px solid var(--border2);
+    border-radius: var(--radius); padding: 14px 16px;
+    font-size: 0.88rem; line-height: 1.7; color: var(--text);
+  }
+  .sealed-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 18px; font-size: 0.85rem; color: var(--text);
+  }
+  .sealed-row input[type=checkbox] { width: auto; }
+  .grade-fields { display: flex; flex-direction: column; gap: 18px; margin-bottom: 20px; }
+  .grade-fields.disabled { opacity: 0.4; pointer-events: none; }
+  .slider-row { display: flex; align-items: center; gap: 10px; }
+  .slider-row input[type=range] { flex: 1; accent-color: var(--accent); }
+  .slider-val { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; min-width: 36px; text-align: right; color: var(--text); }
+  </style>
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a class="sidebar-logo" href="index.html"><span>KIT</span></a>
+    <button class="close-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <div class="sidebar-links">
+    <a class="sidebar-link" href="index.html">Home</a>
+    <div class="sidebar-section">Calculators</div>
+    <a class="sidebar-link" href="margin-calc.html">Margin Calculator</a>
+    <a class="sidebar-link" href="bulk-calc.html">Bulk Calculator</a>
+    <a class="sidebar-link" href="deal-scorer.html">Deal Scorer</a>
+    <a class="sidebar-link active" href="grading-helper.html">Grading Helper</a>
+    <a class="sidebar-link" href="currency.html">Currency Converter</a>
+    <div class="sidebar-section">AI Tools</div>
+    <a class="sidebar-link" href="email-gen-general.html">Email Generator</a>
+    <a class="sidebar-link" href="email-gen-gemini.html">Supplier Email</a>
+    <a class="sidebar-link" href="product-desc.html">Product Description</a>
+    <div class="sidebar-section">Trackers & Documents</div>
+    <a class="sidebar-link" href="inventory.html">Inventory Tracker</a>
+    <a class="sidebar-link" href="offer-builder.html">Offer Builder</a>
+    <div class="sidebar-section">Info</div>
+    <a class="sidebar-link" href="about.html">About / Architecture</a>
+  </div>
+  <div class="sidebar-footer">KIT — electronics reseller toolkit</div>
+</div>
+<nav>
+  <a class="logo" href="index.html"><span>KIT</span></a>
+  <div class="nav-right">
+    <button id="themeToggle" onclick="toggleTheme()" style="background:transparent;border:1px solid var(--border2);border-radius:6px;color:var(--muted);padding:5px 10px;cursor:pointer;font-size:0.82rem;line-height:1;transition:all 0.15s" title="Toggle theme"><span id="themeIcon">☀</span></button>
+    <button class="menu-btn" onclick="openSidebar()" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<div class="card">
+  <div class="card-title">Grading Helper</div>
+  <div class="card-sub">Check off condition flaws — get a standardized grade and a copy-ready listing description.</div>
+
+  <div class="sealed-row">
+    <input type="checkbox" id="sealed" onchange="toggleSealed()"/>
+    <label for="sealed" style="text-transform:none;letter-spacing:normal;font-weight:500;color:var(--text)">Still factory sealed, never used</label>
+  </div>
+
+  <div class="grade-fields" id="gradeFields">
+    <div class="field">
+      <label>Screen condition</label>
+      <select id="screen">
+        <option value="25">Flawless</option>
+        <option value="18">Minor scratches, not visible when on</option>
+        <option value="10">Visible scratches or scuffs</option>
+        <option value="0">Cracked or damaged</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Body / housing condition</label>
+      <select id="body">
+        <option value="25">Like new</option>
+        <option value="18">Light wear</option>
+        <option value="10">Noticeable dents or scratches</option>
+        <option value="0">Heavy damage</option>
+      </select>
+    </div>
+    <div class="field">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <label>Battery health</label>
+        <span class="slider-val" id="vBattery">85%</span>
+      </div>
+      <div class="slider-row">
+        <span style="font-size:0.76rem;color:var(--muted);min-width:24px">0</span>
+        <input type="range" id="battery" min="0" max="100" value="85" oninput="document.getElementById('vBattery').textContent = this.value + '%'"/>
+        <span style="font-size:0.76rem;color:var(--muted);min-width:28px">100</span>
+      </div>
+    </div>
+    <div class="field">
+      <label>Functionality issues</label>
+      <div class="pills" id="issuePills">
+        <div class="pill" data-issue="battery" data-deduct="8">Battery/charging issue</div>
+        <div class="pill" data-issue="screen" data-deduct="8">Screen touch issue</div>
+        <div class="pill" data-issue="camera" data-deduct="5">Camera issue</div>
+        <div class="pill" data-issue="speaker" data-deduct="4">Speaker/mic issue</div>
+        <div class="pill" data-issue="port" data-deduct="4">Button/port issue</div>
+        <div class="pill" data-issue="water" data-deduct="10">Water damage history</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Accessories included</label>
+      <div class="pills" id="accPills">
+        <div class="pill" data-acc="box">Original box</div>
+        <div class="pill" data-acc="charger">Charger</div>
+        <div class="pill" data-acc="cable">Cable</div>
+        <div class="pill" data-acc="manual">Manual/documentation</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="gradeItem()">Calculate Grade</button>
+  <div class="error-box" id="errorBox"></div>
+</div>
+
+<div class="result-card" id="resultCard">
+  <div class="result-header">
+    <div class="result-label" id="resultLabel">Condition Grade</div>
+    <button class="btn-ghost" onclick="copyDescription()">Copy</button>
+  </div>
+  <div class="grade-badge-wrap">
+    <div class="grade-circle" id="gradeCircle">
+      <div class="grade-num" id="gradeNum">—</div>
+      <div class="grade-sub" id="gradeSubLabel">SCORE</div>
+    </div>
+    <div class="grade-tag" id="gradeTag">—</div>
+  </div>
+  <div class="desc-box" id="descBox"></div>
+</div>
+
+<script>
+  document.getElementById("issuePills").addEventListener("click", function(e) {
+    var pill = e.target.closest(".pill");
+    if (!pill) return;
+    pill.classList.toggle("active");
+  });
+  document.getElementById("accPills").addEventListener("click", function(e) {
+    var pill = e.target.closest(".pill");
+    if (!pill) return;
+    pill.classList.toggle("active");
+  });
+
+  function toggleSealed() {
+    var disabled = document.getElementById("sealed").checked;
+    document.getElementById("gradeFields").classList.toggle("disabled", disabled);
+  }
+
+  var ISSUE_CLAUSES = {
+    battery: "Battery/charging issue noted",
+    screen:  "Screen touch issue noted",
+    camera:  "Camera issue noted",
+    speaker: "Speaker/mic issue noted",
+    port:    "Button/port issue noted",
+    water:   "Water damage history"
+  };
+
+  var ACC_CLAUSES = {
+    box:     "original box",
+    charger: "charger",
+    cable:   "cable",
+    manual:  "manual/documentation"
+  };
+
+  var SCREEN_CLAUSES = {
+    "25": "Screen is flawless with no visible wear",
+    "18": "Screen has minor scratches, not visible when powered on",
+    "10": "Screen has visible scratches or scuffs",
+    "0":  "Screen is cracked or otherwise damaged"
+  };
+
+  var BODY_CLAUSES = {
+    "25": "Body/housing is like new",
+    "18": "Body/housing shows light wear from normal use",
+    "10": "Body/housing has noticeable dents or scratches",
+    "0":  "Body/housing has heavy damage"
+  };
+
+  function gradeItem() {
+    document.getElementById("errorBox").classList.remove("visible");
+
+    var circle  = document.getElementById("gradeCircle");
+    var numEl   = document.getElementById("gradeNum");
+    var subEl   = document.getElementById("gradeSubLabel");
+    var tag     = document.getElementById("gradeTag");
+    var descBox = document.getElementById("descBox");
+
+    if (document.getElementById("sealed").checked) {
+      numEl.textContent = "✓";
+      subEl.textContent = "SEALED";
+      circle.style.borderColor = "#3fb950";
+      circle.style.background  = "rgba(63,185,80,0.06)";
+      numEl.style.color        = "#3fb950";
+      tag.textContent   = "Brand New Sealed";
+      tag.style.cssText = "background:rgba(63,185,80,0.1);color:#3fb950;border:1px solid rgba(63,185,80,0.25);font-size:0.9rem;font-weight:600;padding:6px 18px;border-radius:20px;margin-bottom:20px";
+      descBox.textContent = "Brand New Sealed — factory sealed, never used or opened.";
+      document.getElementById("resultCard").classList.add("visible");
+      document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    var screenVal  = document.getElementById("screen").value;
+    var bodyVal    = document.getElementById("body").value;
+    var batteryPct = parseInt(document.getElementById("battery").value);
+
+    var screenScore  = parseInt(screenVal);
+    var bodyScore    = parseInt(bodyVal);
+    var batteryScore = Math.round(batteryPct / 100 * 25);
+
+    var issuePills = Array.prototype.slice.call(document.querySelectorAll("#issuePills .pill.active"));
+    var deduction = 0;
+    var issueTexts = [];
+    var hasWaterDamage = false;
+    issuePills.forEach(function(p) {
+      deduction += parseInt(p.getAttribute("data-deduct"));
+      issueTexts.push(ISSUE_CLAUSES[p.getAttribute("data-issue")]);
+      if (p.getAttribute("data-issue") === "water") hasWaterDamage = true;
+    });
+    var functionalityScore = Math.max(0, 25 - deduction);
+
+    var score = screenScore + bodyScore + batteryScore + functionalityScore;
+
+    var grade;
+    if (hasWaterDamage) {
+      grade = "For Parts";
+    } else if (score >= 85) {
+      grade = "Grade A";
+    } else if (score >= 60) {
+      grade = "Grade B";
+    } else if (score >= 30) {
+      grade = "Grade C";
+    } else {
+      grade = "For Parts";
+    }
+
+    numEl.textContent = score;
+    subEl.textContent = "/ 100";
+
+    if (grade === "Grade A") {
+      circle.style.borderColor = "#3fb950";
+      circle.style.background  = "rgba(63,185,80,0.06)";
+      numEl.style.color        = "#3fb950";
+      tag.style.cssText = "background:rgba(63,185,80,0.1);color:#3fb950;border:1px solid rgba(63,185,80,0.25);font-size:0.9rem;font-weight:600;padding:6px 18px;border-radius:20px;margin-bottom:20px";
+    } else if (grade === "Grade B" || grade === "Grade C") {
+      circle.style.borderColor = "#d29922";
+      circle.style.background  = "rgba(210,153,34,0.06)";
+      numEl.style.color        = "#d29922";
+      tag.style.cssText = "background:rgba(210,153,34,0.1);color:#d29922;border:1px solid rgba(210,153,34,0.25);font-size:0.9rem;font-weight:600;padding:6px 18px;border-radius:20px;margin-bottom:20px";
+    } else {
+      circle.style.borderColor = "#f85149";
+      circle.style.background  = "rgba(248,81,73,0.06)";
+      numEl.style.color        = "#f85149";
+      tag.style.cssText = "background:rgba(248,81,73,0.1);color:#f85149;border:1px solid rgba(248,81,73,0.25);font-size:0.9rem;font-weight:600;padding:6px 18px;border-radius:20px;margin-bottom:20px";
+    }
+    tag.textContent = grade;
+
+    var accPills = Array.prototype.slice.call(document.querySelectorAll("#accPills .pill.active"));
+    var accTexts = accPills.map(function(p) { return ACC_CLAUSES[p.getAttribute("data-acc")]; });
+
+    var parts = [
+      grade + " —",
+      SCREEN_CLAUSES[screenVal] + ".",
+      BODY_CLAUSES[bodyVal] + ".",
+      "Battery health: " + batteryPct + "%.",
+      issueTexts.length ? issueTexts.join(", ") + "." : "No functional issues noted.",
+      accTexts.length ? "Includes " + accTexts.join(", ") + "." : "No accessories included."
+    ];
+
+    descBox.textContent = parts.join(" ");
+
+    document.getElementById("resultCard").classList.add("visible");
+    document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function copyDescription() {
+    var text = document.getElementById("descBox").textContent;
+    if (!text) return;
+    navigator.clipboard.writeText(text);
+    var btn = document.querySelector(".result-header .btn-ghost");
+    var original = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(function() { btn.textContent = original; }, 2000);
+  }
+
+  document.addEventListener("keydown", function(e) {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+    if (e.key === "Enter") gradeItem();
+  });
+</script>
+</body>
+</html>
