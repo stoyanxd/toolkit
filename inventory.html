@@ -371,7 +371,22 @@
     if (e.target === this) closeModal();
   });
 
+  function applyStagedItem() {
+    var raw = localStorage.getItem("kit_inventory_staged");
+    if (!raw) return;
+    localStorage.removeItem("kit_inventory_staged");
+    var staged;
+    try { staged = JSON.parse(raw); } catch (e) { return; }
+    var validConditions = ["Brand New Sealed", "Grade A", "Grade B", "Grade C", "For Parts"];
+    openModal();
+    document.getElementById("fName").value = staged.name || "";
+    if (staged.condition && validConditions.indexOf(staged.condition) > -1) {
+      document.getElementById("fCondition").value = staged.condition;
+    }
+  }
+
   render();
+  applyStagedItem();
 </script>
 </body>
 </html>
