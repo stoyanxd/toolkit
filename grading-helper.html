@@ -84,6 +84,11 @@
   <div class="card-title">Grading Helper</div>
   <div class="card-sub">Check off condition flaws — get a standardized grade and a copy-ready listing description.</div>
 
+  <div class="field" style="margin-bottom:18px">
+    <label>Product Name (optional)</label>
+    <input type="text" id="productName" placeholder="e.g. iPhone 12 Pro 128GB"/>
+  </div>
+
   <div class="sealed-row">
     <input type="checkbox" id="sealed" onchange="toggleSealed()"/>
     <label for="sealed" style="text-transform:none;letter-spacing:normal;font-weight:500;color:var(--text)">Still factory sealed, never used</label>
@@ -148,7 +153,10 @@
 <div class="result-card" id="resultCard">
   <div class="result-header">
     <div class="result-label" id="resultLabel">Condition Grade</div>
-    <button class="btn-ghost" onclick="copyDescription()">Copy</button>
+    <div class="result-actions">
+      <button class="btn-ghost" onclick="copyDescription()">Copy</button>
+      <button class="btn-accent" onclick="sendToInventory()">Send to Inventory</button>
+    </div>
   </div>
   <div class="grade-badge-wrap">
     <div class="grade-circle" id="gradeCircle">
@@ -215,6 +223,7 @@
     var subEl   = document.getElementById("gradeSubLabel");
     var tag     = document.getElementById("gradeTag");
     var descBox = document.getElementById("descBox");
+    var productName = document.getElementById("productName").value.trim();
 
     if (document.getElementById("sealed").checked) {
       numEl.textContent = "✓";
@@ -224,7 +233,7 @@
       numEl.style.color        = "#3fb950";
       tag.textContent   = "Brand New Sealed";
       tag.style.cssText = "background:rgba(63,185,80,0.1);color:#3fb950;border:1px solid rgba(63,185,80,0.25);font-size:0.9rem;font-weight:600;padding:6px 18px;border-radius:20px;margin-bottom:20px";
-      descBox.textContent = "Brand New Sealed — factory sealed, never used or opened.";
+      descBox.textContent = (productName ? productName + " — " : "") + "Brand New Sealed — factory sealed, never used or opened.";
       document.getElementById("resultCard").classList.add("visible");
       document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
@@ -289,7 +298,7 @@
     var accTexts = accPills.map(function(p) { return ACC_CLAUSES[p.getAttribute("data-acc")]; });
 
     var parts = [
-      grade + " —",
+      (productName ? productName + " — " : "") + grade + " —",
       SCREEN_CLAUSES[screenVal] + ".",
       BODY_CLAUSES[bodyVal] + ".",
       "Battery health: " + batteryPct + "%.",
@@ -311,6 +320,13 @@
     var original = btn.textContent;
     btn.textContent = "Copied!";
     setTimeout(function() { btn.textContent = original; }, 2000);
+  }
+
+  function sendToInventory() {
+    var productName = document.getElementById("productName").value.trim();
+    var grade = document.getElementById("gradeTag").textContent;
+    localStorage.setItem("kit_inventory_staged", JSON.stringify({ name: productName, condition: grade }));
+    window.location.href = "inventory.html";
   }
 
   document.addEventListener("keydown", function(e) {
